@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: lei-ai-agent
+  profiles:
+    active: local
+  ai:
+    mcp:
+      client:
+        sse:
+          connections:
+            server1:
+              url: http://localhost:8127
+              timeout: 60000  # 60秒超时
+              retry:
+                max-attempts: 3
+                delay: 1000
+#        stdio:
+#          servers-configuration: classpath:mcp-servers.json
+#          timeout: 60000  # 60秒超时
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+# springdoc-openapi
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.lei.leiaiagent.controller
+# knife4j
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+

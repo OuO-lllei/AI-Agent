@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: lei-image-search-mcp-server
+  profiles:
+    active: sse
+  ai:
+    mcp:
+      server:
+        sse:
+          enabled: true
+server:
+  port: 8127
+  servlet:
+    context-path: /
